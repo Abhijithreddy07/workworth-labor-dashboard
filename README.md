@@ -3,6 +3,8 @@
 **U.S. Employment and Purchasing Power Dashboard**
 Abhijith Reddy Patlori | ECON 8320, Tools for Data Analysis
 
+**Live dashboard:** [https://workworth-labor-dashboard-us.streamlit.app/](https://workworth-labor-dashboard-us.streamlit.app/)
+
 WorkWorth asks: when the U.S. adds jobs, does the average worker's pay also buy more goods and services? It follows the submitted proposal in `WorkWorth_Project_Proposal.pdf`. The app uses Python, pandas, Plotly and Streamlit and reads committed CSV files, never the BLS API on a visit.
 
 ## Run on another computer
@@ -83,7 +85,9 @@ GitHub Actions timing is best effort: jobs can be delayed or dropped, and BLS AP
 
 ## Community Cloud deployment
 
-The app is ready for Streamlit Community Cloud. Deployment needs the repository owner's signed-in account:
+The app is deployed and publicly accessible at [https://workworth-labor-dashboard-us.streamlit.app/](https://workworth-labor-dashboard-us.streamlit.app/). All three sections, date filters, earnings/comparison modes, and the selected-data CSV download were checked on December 9, 2026. The active tab now stays selected when the date range changes.
+
+For a fresh deployment or reproduction:
 
 1. Open [Community Cloud](https://share.streamlit.io/), sign in, and choose **Create app**.
 2. Repository: `Abhijithreddy07/workworth-labor-dashboard`; branch: `main`; file: `app.py`.
@@ -106,13 +110,13 @@ Community Cloud uses `requirements.txt` at the repository root. Repository updat
 - `tests/`: arithmetic, gaps, duplicates, revisions, invalid responses, release timing, idempotence, workflow configuration, calendar-host denial and fallback, offline UI interactions.
 - `docs/`: write-up draft, five-minute narration and submission checklist.
 
-Run `python -m pytest -q`. The tests use synthetic fixtures for failure cases and the committed dataset for the app, without live API calls. They do not prove the next scheduled GitHub run or Community Cloud deployment will succeed; inspect actual hosted runs as well. See `docs/validation.md` for observed results.
+Run `python -m pytest -q`. The tests use synthetic fixtures for failure cases and the committed dataset for the app, without live API calls. All 16 tests pass. Live dashboard checks and a hosted BLS collection run also succeeded. A future release still needs observation to confirm a new-month bot commit and the resulting deployed app refresh. See `docs/validation.md` for observed results.
 
 ## Submission materials
 
 - Repository: https://github.com/Abhijithreddy07/workworth-labor-dashboard
-- Dashboard URL: record the actual deployed URL after deployment.
-- YouTube URL: record a five-minute walkthrough and upload it as public or unlisted, not private.
+- Dashboard: https://workworth-labor-dashboard-us.streamlit.app/
+- YouTube: pending your recording and upload. Add the actual public or unlisted video URL when available; do not use a private video.
 - `docs/presentation_script.md`: timed narration and on-screen actions.
 - `docs/WorkWorth_Writeup_Draft.pdf`: four-page single-spaced draft; review first-person reflection before submitting.
 - `docs/submission_checklist.md`: rubric mapping and remaining user steps.

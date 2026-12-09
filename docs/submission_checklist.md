@@ -13,12 +13,12 @@
 
 ## Before final submission
 
-- [ ] Sign in to Streamlit Community Cloud and deploy `main` / `app.py`, Python 3.12.
-- [ ] Confirm all three sections, date filter, earnings modes and CSV download on the public app.
+- [x] Deployed `main` / `app.py` to Streamlit Community Cloud: https://workworth-labor-dashboard-us.streamlit.app/
+- [x] Verified all three sections, date filter, earnings/comparison modes and CSV download on the public app; selected-tab persistence was also verified.
 - [x] Verified successful hosted Project checks and Update BLS data runs (see validation record).
 - [ ] Review the write-up draft and replace any reflection that does not match your own understanding.
 - [ ] Record the five-minute demonstration; update numerical examples if the stored data changed.
 - [ ] Upload the recording to YouTube as unlisted or public and test access.
 - [ ] Submit the repository URL, actual dashboard URL, YouTube URL, presentation script/materials and write-up PDF to Canvas.
 
-Do not submit a guessed dashboard URL or claim a future automatic run has already succeeded.
+The public dashboard is live. The next release still needs monitoring to verify an actual new-month bot commit and automatic app refresh. Add the YouTube URL after recording and upload.

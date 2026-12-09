@@ -2,7 +2,7 @@
 
 Presenter: Abhijith Reddy Patlori | ECON 8320, Tools for Data Analysis
 
-Use this as a draft narration in your own voice. Figures below refer to the December 9, 2026 stored snapshot. Recheck them immediately before recording if the dataset changes. Record the deployed app, or clearly label a local demonstration if deployment is pending. Aim for about 120-130 words per minute and leave time to click.
+Use this as a draft narration in your own voice. Figures below refer to the December 9, 2026 stored snapshot. Recheck them immediately before recording if the dataset changes. Record the verified public dashboard: https://workworth-labor-dashboard-us.streamlit.app/ Aim for about 120-130 words per minute and leave time to click.
 
 ## 0:00-0:35 | Introduce the question
 
