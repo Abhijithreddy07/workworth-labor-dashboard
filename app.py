@@ -72,7 +72,11 @@ def metric(container, label, value, delta=None, fmt=',.2f', suffix='', delta_suf
     container.metric(label, shown, difference, delta_color='off')
 
 
-labor, paycheck, comparison = st.tabs(['Labor Market Overview', 'Paycheck Reality', 'Jobs vs. Purchasing Power'])
+# Keep the active section stable when filters add/remove the missing-data notice.
+labor, paycheck, comparison = st.tabs(
+    ['Labor Market Overview', 'Paycheck Reality', 'Jobs vs. Purchasing Power'],
+    key='dashboard_section', on_change='rerun',
+)
 with labor:
     st.subheader('The national labor market')
     st.caption(f"Snapshot: {latest.date:%B %Y}. Employment is in millions of jobs; changes in rates are percentage points.")
