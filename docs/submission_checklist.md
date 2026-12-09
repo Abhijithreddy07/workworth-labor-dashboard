@@ -15,7 +15,7 @@
 
 - [ ] Sign in to Streamlit Community Cloud and deploy `main` / `app.py`, Python 3.12.
 - [ ] Confirm all three sections, date filter, earnings modes and CSV download on the public app.
-- [ ] Check a successful hosted Project checks run and a successful Update BLS data run in GitHub Actions.
+- [x] Verified successful hosted Project checks and Update BLS data runs (see validation record).
 - [ ] Review the write-up draft and replace any reflection that does not match your own understanding.
 - [ ] Record the five-minute demonstration; update numerical examples if the stored data changed.
 - [ ] Upload the recording to YouTube as unlisted or public and test access.
