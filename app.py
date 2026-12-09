@@ -85,8 +85,11 @@ with labor:
            suffix='%', delta_suffix=' pp')
     plot = data.assign(payroll_millions=data.payroll_thousands / 1000)
     chart(plot, ['payroll_millions'], {'payroll_millions': 'Nonfarm jobs'}, 'Payroll employment', 'Millions of jobs')
-    chart(data, ['unemployment_rate', 'participation_rate'],
-          {'unemployment_rate': 'Unemployment', 'participation_rate': 'Participation'}, 'Household survey rates', 'Percent')
+    left, right = st.columns(2)
+    with left:
+        chart(data, ['unemployment_rate'], {'unemployment_rate': 'Unemployment'}, 'Unemployment rate', 'Percent of labor force')
+    with right:
+        chart(data, ['participation_rate'], {'participation_rate': 'Participation'}, 'Labor force participation', 'Percent of population age 16+')
     st.caption('The two rates use different denominators. Participation is the labor force as a share of the civilian noninstitutional population age 16+; unemployment is the unemployed share of the labor force.')
 with paycheck:
     st.subheader('What does a weekly paycheck buy?')

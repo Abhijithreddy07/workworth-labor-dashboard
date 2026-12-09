@@ -5,6 +5,11 @@ on:
     # Additional checks cover API publication lag and GitHub scheduling delays.
     - cron: '40 12,13,14,15 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - scripts/update_data.py
+      - workworth/**
+      - .github/workflows/update-data.yml
 permissions:
   contents: write
 concurrency:
@@ -23,12 +28,12 @@ jobs:
       - run: pip install -r requirements-lock.txt
       - name: Test transformations, workflow, and dashboard
         run: python -m pytest -q
-      - name: Refresh after official release (manual runs force refresh)
+      - name: Refresh after official release (manual and pipeline changes force refresh)
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
-          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          FORCE_REFRESH: ${{ github.event_name != 'schedule' }}
         run: |
-          if [ "$MANUAL_RUN" = "true" ]; then
+          if [ "$FORCE_REFRESH" = "true" ]; then
             python -m scripts.update_data --force
           else
             python -m scripts.update_data
