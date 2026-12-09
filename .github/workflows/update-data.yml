@@ -1,0 +1,44 @@
+name: Update BLS data
+on:
+  schedule:
+    # 08:40 ET is 12:40 UTC in summer and 13:40 UTC in winter.
+    # Additional checks cover API publication lag and GitHub scheduling delays.
+    - cron: '40 12,13,14,15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bls-data-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-lock.txt
+      - name: Test transformations, workflow, and dashboard
+        run: python -m pytest -q
+      - name: Refresh after official release (manual runs force refresh)
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$MANUAL_RUN" = "true" ]; then
+            python -m scripts.update_data --force
+          else
+            python -m scripts.update_data
+          fi
+      - name: Commit validated data only when changed
+        run: |
+          git add data/observations.csv data/dashboard.csv data/metadata.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'data: refresh BLS observations and revisions'
+            git push
+          fi

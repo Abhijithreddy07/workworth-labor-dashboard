@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-09T18:03:59.750750+00:00",
+  "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "seasonal_adjustment": "All six series seasonally adjusted",
+  "real_dollars": "1982-84 dollars",
+  "revised_observations": 0,
+  "latest_by_series": {
+    "CES0000000001": "2026-11-01",
+    "CES0500000002": "2026-11-01",
+    "CES0500000003": "2026-11-01",
+    "CUSR0000SA0": "2026-10-01",
+    "LNS11300000": "2026-11-01",
+    "LNS14000000": "2026-11-01"
+  },
+  "release_events": [],
+  "calendar_url": "https://www.bls.gov/schedule/news_release/bls.ics",
+  "series": {
+    "CES0000000001": {
+      "column": "payroll_thousands",
+      "label": "Total nonfarm payroll employment",
+      "unit": "Thousands of jobs"
+    },
+    "LNS14000000": {
+      "column": "unemployment_rate",
+      "label": "Unemployment rate",
+      "unit": "Percent"
+    },
+    "LNS11300000": {
+      "column": "participation_rate",
+      "label": "Labor force participation rate",
+      "unit": "Percent"
+    },
+    "CES0500000003": {
+      "column": "hourly_earnings",
+      "label": "Average hourly earnings, all private employees",
+      "unit": "Dollars/hour"
+    },
+    "CES0500000002": {
+      "column": "weekly_hours",
+      "label": "Average weekly hours, all private employees",
+      "unit": "Hours/week"
+    },
+    "CUSR0000SA0": {
+      "column": "cpi",
+      "label": "CPI-U, all items, U.S. city average",
+      "unit": "Index, 1982-84=100"
+    }
+  }
+}
