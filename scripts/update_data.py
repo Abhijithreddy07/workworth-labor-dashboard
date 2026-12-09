@@ -11,7 +11,8 @@ import pandas as pd
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from workworth.calendar import fetch_calendar, due
+from workworth.calendar import fetch_calendar, due, fallback_due
+from workworth import calendar as release_calendar
 from workworth.series import SERIES
 from workworth.transform import parse_response, merge_observations, prepare
 
@@ -43,9 +44,9 @@ def collect(now):
 def run(force=False, data_dir=None):
     now = datetime.now(timezone.utc)
     data_dir = Path(data_dir or ROOT / 'data')
-    events = fetch_calendar()  # fail visibly if release schedule cannot be verified
+    events = fetch_calendar()  # official live schedule, or a labeled saved snapshot
     relevant = due(events, now)
-    if not force and not relevant:
+    if not force and not relevant and not fallback_due(now):
         print('No release in the 10-minute to 72-hour update window. No API call.')
         return False
     incoming = collect(now)
@@ -74,7 +75,7 @@ def run(force=False, data_dir=None):
         metadata = {'updated_at': now.isoformat(), 'source': API, 'seasonal_adjustment': 'All six series seasonally adjusted',
                     'real_dollars': '1982-84 dollars', 'revised_observations': revisions,
                     'latest_by_series': merged.groupby('series_id').date.max().to_dict(),
-                    'release_events': relevant, 'calendar_url': 'https://www.bls.gov/schedule/news_release/bls.ics',
+                    'release_events': relevant, 'calendar_status': release_calendar.STATUS, 'calendar_url': 'https://www.bls.gov/schedule/news_release/bls.ics',
                     'series': {sid: {'column': v[0], 'label': v[1], 'unit': v[2]} for sid, v in SERIES.items()}}
         # All validation completes before replacing any stored file. Individual writes are atomic.
         atomic_write(raw_path, raw_csv)

@@ -7,7 +7,7 @@ Initial implementation: December 9, 2026, Python 3.12.
 - Live BLS API collection succeeded for all six proposed series: 353 monthly source observations in the initial request.
 - Stored dashboard has 48 calendar rows (December 2022-November 2026), with the latest 36 selected by default.
 - A second live collection returned `Unchanged`, confirming the same payload does not produce a data update.
-- `python -m pytest -q`: **13 passed**. This includes exact CPI arithmetic, month and year changes, missing prices, missing calendar months, duplicate conflicts, revision replacement, append/idempotence, failed responses, invalid values, calendar DST/retry windows, workflow structure, and offline Streamlit widget tests.
+- `python -m pytest -q`: **15 passed**. This includes exact CPI arithmetic, month and year changes, missing prices, missing calendar months, duplicate conflicts, revision replacement, append/idempotence, failed responses, invalid values, calendar DST/retry windows, workflow structure, and offline Streamlit widget tests.
 - Streamlit AppTest opened the app, changed earnings modes, changed comparison modes, and selected one month while outbound requests through the requests library were blocked.
 - Write-up rendered to four letter-size pages; all four pages were visually inspected.
 
@@ -21,4 +21,4 @@ Initial implementation: December 9, 2026, Python 3.12.
 
 ## Hosted verification
 
-Pending the first GitHub-hosted checks and an authenticated Streamlit Community Cloud deployment. Local tests validate workflow configuration and collector behavior, not an actual future scheduled event. The next BLS release must still be monitored to verify real-world schedule timing.
+GitHub-hosted Project checks passed. The first Update BLS data run failed on HTTP 403 from the official calendar host, preserving the dataset. A saved official calendar and stale-snapshot polling fallback were then implemented; the new hosted update run is being verified. An authenticated Streamlit Community Cloud deployment is pending. Local tests validate workflow configuration and collector behavior, not an actual future scheduled event. The next BLS release must still be monitored to verify real-world schedule timing.

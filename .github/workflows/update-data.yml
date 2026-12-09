@@ -40,7 +40,7 @@ jobs:
           fi
       - name: Commit validated data only when changed
         run: |
-          git add data/observations.csv data/dashboard.csv data/metadata.json
+          git add data/observations.csv data/dashboard.csv data/metadata.json data/release_calendar.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

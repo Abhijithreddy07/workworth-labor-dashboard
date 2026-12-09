@@ -132,3 +132,42 @@ def test_workflows_and_saved_data():
     assert len(frame) >= 36
     assert frame.real_weekly_earnings.notna().sum() >= 36
     assert set(pd.read_csv(ROOT / 'data/observations.csv').series_id) == set(SERIES)
+
+
+def test_calendar_host_denial_uses_saved_official_dates(tmp_path, monkeypatch):
+    from datetime import timedelta
+    import requests
+    from workworth import calendar
+    snapshot = tmp_path / 'release_calendar.json'
+    now = datetime.now(timezone.utc)
+    events = [{'title': 'Consumer Price Index', 'release_at': (now + timedelta(days=2)).isoformat()}]
+    snapshot.write_text(json.dumps({'source': calendar.URL, 'saved_at': now.isoformat(), 'events': events}))
+    monkeypatch.setattr(calendar, 'CACHE', snapshot)
+    monkeypatch.setattr(calendar, 'STATUS', {})
+    def denied(*args, **kwargs): raise requests.HTTPError('403 Forbidden')
+    monkeypatch.setattr(calendar.requests, 'get', denied)
+    assert calendar.fetch_calendar() == events
+    assert calendar.STATUS['source'] == 'saved official calendar'
+    assert not calendar.STATUS['poll_fallback']
+    snapshot.write_text(json.dumps({'source': calendar.URL, 'saved_at': (now-timedelta(days=8)).isoformat(), 'events': events}))
+    calendar.fetch_calendar()
+    assert calendar.STATUS['poll_fallback']
+    assert calendar.fallback_due(datetime(2026, 7, 14, 12, 40, tzinfo=timezone.utc))
+    assert not calendar.fallback_due(datetime(2026, 12, 14, 12, 40, tzinfo=timezone.utc))
+    assert calendar.fallback_due(datetime(2026, 12, 14, 13, 40, tzinfo=timezone.utc))
+    snapshot.unlink()
+    with pytest.raises(ValueError): calendar.fetch_calendar()
+
+
+def test_live_calendar_wins_and_does_not_rewrite_unchanged_schedule(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from workworth import calendar
+    snapshot = tmp_path / 'release_calendar.json'
+    monkeypatch.setattr(calendar, 'CACHE', snapshot)
+    monkeypatch.setattr(calendar, 'STATUS', {})
+    monkeypatch.setattr(calendar.requests, 'get', lambda *a, **kw: SimpleNamespace(content=calendar_fixture(), raise_for_status=lambda: None))
+    assert len(calendar.fetch_calendar()) == 2
+    assert calendar.STATUS['source'] == 'live official calendar'
+    before = snapshot.read_bytes()
+    calendar.fetch_calendar()
+    assert before == snapshot.read_bytes()
