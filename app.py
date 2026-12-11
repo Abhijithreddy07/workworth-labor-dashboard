@@ -28,7 +28,7 @@ except (OSError, ValueError) as exc:
     st.error(f'Stored data could not be loaded: {exc}')
     st.stop()
 
-st.caption('ECON 8320  /  U.S. EMPLOYMENT & PURCHASING POWER')
+st.caption('U.S. EMPLOYMENT & PURCHASING POWER')
 st.title('WorkWorth')
 st.markdown('### More jobs. More pay. More purchasing power?')
 st.write('Explore how employment, working hours, wages, and prices move together across the U.S. economy.')
