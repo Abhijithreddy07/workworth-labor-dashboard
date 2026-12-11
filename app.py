@@ -9,7 +9,7 @@ from workworth.series import SERIES
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='WorkWorth | Jobs & purchasing power', page_icon='📊', layout='wide')
 st.markdown('''<style>.block-container {padding-top:2.2rem;max-width:1400px}
-[data-testid="stMetric"] {background:white;padding:20px;border-radius:12px;border:1px solid #dce5ed}
+[data-testid="stMetric"] {background:#152238;padding:20px;border-radius:12px;border:1px solid #2c405b}
 h1 {letter-spacing:-1.5px} footer {visibility:hidden}</style>''', unsafe_allow_html=True)
 
 
@@ -59,10 +59,12 @@ if pd.isna(latest.real_weekly_earnings):
 def chart(frame, columns, labels, title, unit):
     plot = frame[['date'] + columns].rename(columns=labels).melt('date', var_name='Measure', value_name=unit)
     fig = px.line(plot, x='date', y=unit, color='Measure', title=title,
-                  color_discrete_sequence=['#0d9488', '#e18b32', '#6478ad'], template='plotly_white')
+                  color_discrete_sequence=['#4fd1c5', '#f6bd60', '#91a7ff'], template='plotly_dark')
     fig.update_traces(connectgaps=False)
     fig.update_layout(xaxis_title=None, legend_title=None, margin=dict(l=10, r=10, t=55, b=20),
-                      hovermode='x unified', height=360, paper_bgcolor='rgba(0,0,0,0)')
+                      hovermode='x unified', height=360, paper_bgcolor='rgba(0,0,0,0)',
+                      plot_bgcolor='#0b1220', font_color='#e6edf7',
+                      xaxis_gridcolor='#26354a', yaxis_gridcolor='#26354a')
     st.plotly_chart(fig, use_container_width=True)
 
 
