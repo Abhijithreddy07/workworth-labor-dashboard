@@ -8,7 +8,7 @@ from workworth.series import SERIES
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='WorkWorth | Jobs & purchasing power', page_icon='📊', layout='wide')
-st.markdown('''<style>.block-container {padding-top:2.2rem;max-width:1400px}
+st.markdown('''<style>.block-container {padding-top:6rem;max-width:1400px}
 [data-testid="stMetric"] {background:#152238;padding:20px;border-radius:12px;border:1px solid #2c405b}
 h1 {letter-spacing:-1.5px} footer {visibility:hidden}</style>''', unsafe_allow_html=True)
 
