@@ -1,6 +1,6 @@
 # WorkWorth: U.S. Employment and Purchasing Power Dashboard
 
-Abhijith Reddy Patlori | ECON 8320 - Tools for Data Analysis | December 12, 2026
+Abhijith Reddy Patlori | ECON 8320 - Tools for Data Analysis
 
 ## 1. Project purpose and data
 
