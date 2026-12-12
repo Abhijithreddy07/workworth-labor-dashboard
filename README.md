@@ -118,7 +118,7 @@ Run `python -m pytest -q`. The tests use synthetic fixtures for failure cases an
 - Dashboard: https://workworth-labor-dashboard-us.streamlit.app/
 - YouTube: pending your recording and upload. Add the actual public or unlisted video URL when available; do not use a private video.
 - `docs/presentation_script.md`: timed narration and on-screen actions.
-- `docs/WorkWorth_Writeup_Draft.pdf`: four-page single-spaced draft; review first-person reflection before submitting.
+- `docs/WorkWorth_Writeup.pdf`: three-page single-spaced report in simple English; review the personal reflection before submitting.
 - `docs/submission_checklist.md`: rubric mapping and remaining user steps.
 
 ## Official references

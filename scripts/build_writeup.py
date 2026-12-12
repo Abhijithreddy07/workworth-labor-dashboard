@@ -1,4 +1,4 @@
-"""Render the reviewable four-page report from its Markdown source.
+"""Render the three-page project report from its Markdown source.
 Optional report dependency: pip install reportlab
 """
 from pathlib import Path
@@ -20,13 +20,13 @@ styles['Heading2'].textColor = colors.HexColor('#087f80')
 def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#d7e4eb')); canvas.line(48, 44, 564, 44)
     canvas.setFont('Helvetica', 8); canvas.setFillColor(colors.HexColor('#607b8b'))
-    canvas.drawString(48, 31, 'WORKWORTH  |  ECON 8320  |  REVIEW DRAFT')
+    canvas.drawString(48, 31, 'WORKWORTH  |  ECON 8320')
     canvas.drawRightString(564, 31, str(doc.page))
 
 
 if __name__ == '__main__':
     story = []
-    source = (ROOT/'docs/writeup_draft.md').read_text()
+    source = (ROOT/'docs/writeup.md').read_text()
     for page_index, page in enumerate(source.split('---PAGE---')):
         if page_index: story.append(PageBreak())
         for paragraph in page.strip().split('\n\n'):
@@ -34,7 +34,7 @@ if __name__ == '__main__':
             elif paragraph.startswith('## '): style, text = styles['Heading2'], paragraph[3:]
             else: style, text = styles['ReportBody'], paragraph
             story.append(Paragraph(escape(text).replace('\n', '<br/>'), style))
-    doc = SimpleDocTemplate(str(ROOT/'docs/WorkWorth_Writeup_Draft.pdf'), pagesize=(612,792),
+    doc = SimpleDocTemplate(str(ROOT/'docs/WorkWorth_Writeup.pdf'), pagesize=(612,792),
                             rightMargin=48, leftMargin=48, topMargin=42, bottomMargin=56,
-                            title='WorkWorth Project Write-up - Review Draft', author='Abhijith Reddy Patlori')
+                            title='WorkWorth Project Write-up', author='Abhijith Reddy Patlori')
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
